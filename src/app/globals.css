@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Markanda palette */
+:root {
+  --background: #faf7f0;
+  --foreground: #1f2a27;
+  --dark: #3f6159;
+  --sage: #5b8279;
+  --light: #e7efeb;
+  --cream: #faf5eb;
+  --line: #d9e2dd;
+  --muted: #6b7a75;
+  --danger: #b42318;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-dark: var(--dark);
+  --color-sage: var(--sage);
+  --color-light: var(--light);
+  --color-cream: var(--cream);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
