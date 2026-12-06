@@ -9,12 +9,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
-  const { data: profile } = await supabase.from('profiles').select('full_name, role').eq('id', user.id).single()
+  const { data: profile, error: profileError } = await supabase.from('profiles').select('full_name, role').eq('id', user.id).single()
   if (!profile) {
     return (
       <main className="p-6 max-w-md mx-auto">
         <h1 className="text-xl font-semibold text-dark">No access yet</h1>
         <p className="text-muted mt-2">Your login works, but you have not been added as a QuoteEase user. Ask the owner.</p>
+        {profileError && <p className="mt-3 text-xs text-muted break-all">Technical detail: {profileError.message} (code {profileError.code ?? 'none'}) · user {user.id}</p>}
         <form action={signOut}><button className="mt-4 underline text-dark">Sign out</button></form>
       </main>
     )
